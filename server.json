@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.josephb972/statscribe",
+  "title": "StatScribe",
+  "description": "Plain-English briefings from Plausible or GA4: one clear action per day, tracked to its result.",
+  "repository": {
+    "url": "https://github.com/josephb972/statscribe-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://statscribe.app",
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@statscribe/mcp",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "STATSCRIBE_API_KEY",
+          "description": "StatScribe API key (sk_live_...) from Settings > Connect to AI Tools. Requires a Pro plan.",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

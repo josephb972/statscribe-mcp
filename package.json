@@ -1,0 +1,48 @@
+{
+  "name": "@statscribe/mcp",
+  "version": "0.2.0",
+  "mcpName": "io.github.josephb972/statscribe",
+  "description": "Plain-English AI briefings from your Plausible or GA4 data, inside Claude Code, Cursor and Claude Desktop. One clear action per day.",
+  "license": "MIT",
+  "author": "Elevatia Site Dev",
+  "homepage": "https://statscribe.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/josephb972/statscribe-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/josephb972/statscribe-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "analytics",
+    "plausible",
+    "ga4",
+    "google-analytics",
+    "claude",
+    "cursor",
+    "briefing",
+    "seo",
+    "website-analytics"
+  ],
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "statscribe-mcp": "./index.js"
+  },
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  }
+}

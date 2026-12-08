@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm pack --dry-run
+      - name: Server starts and lists 8 tools
+        run: |
+          node -e "
+          const {Client}=require('@modelcontextprotocol/sdk/client/index.js');
+          const {StdioClientTransport}=require('@modelcontextprotocol/sdk/client/stdio.js');
+          (async()=>{const c=new Client({name:'ci',version:'0'});
+          await c.connect(new StdioClientTransport({command:'node',args:['index.js'],env:{...process.env,STATSCRIBE_API_KEY:'sk_live_dummy'}}));
+          const n=(await c.listTools()).tools.length;console.log(n,'tools');await c.close();if(n!==8)process.exit(1)})()"
