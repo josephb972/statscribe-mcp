@@ -47,7 +47,7 @@ function safeTool(fn) {
   };
 }
 
-const server = new McpServer({ name: 'statscribe', version: '0.2.0' });
+const server = new McpServer({ name: 'statscribe', version: '0.2.1' });
 
 const PERIOD_SCHEMA = { period: z.enum(['day', '7d', '30d']).optional().describe('Time period to analyse. Defaults to 7d.') };
 
