@@ -51,6 +51,15 @@ Open `~/.cursor/mcp.json` (or Cursor Settings → MCP) and add the same `mcpServ
 claude mcp add statscribe -e STATSCRIBE_API_KEY=sk_live_your_key_here -- npx -y @statscribe/mcp
 ```
 
+**Windows (PowerShell):** `claude` is a script there and mangles `--`, so run the command through `cmd` and set the key first:
+
+```powershell
+$env:STATSCRIBE_API_KEY = "sk_live_your_key_here"
+cmd /c "claude mcp add statscribe -e STATSCRIBE_API_KEY=%STATSCRIBE_API_KEY% -- cmd /c npx -y @statscribe/mcp"
+```
+
+Without a `cmd /c` prefix on the server command, some Windows setups cannot start `npx`. Run `npx` from a normal folder, not from inside this package's own folder.
+
 ## 3. Try it
 
 Ask your AI assistant something like:
